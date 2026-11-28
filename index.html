@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1e9">
+  <title>Panel Guía | Tienda Web Estática</title>
+
+  <style>
+    /* =====================================
+       1. CONFIGURACIÓN GENERAL
+    ===================================== */
+
+    :root {
+      --fondo: #f5f1e9;
+      --superficie: #fffdf9;
+      --texto: #292820;
+      --secundario: #706d63;
+      --acento: #a78b64;
+      --acento-claro: #eee4d5;
+      --borde: #ded7ca;
+      --exito: #426b4b;
+      --radio: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 50px;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--acento);
+      outline-offset: 3px;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    /* =====================================
+       2. CABECERA
+    ===================================== */
+
+    header {
+      text-align: center;
+      padding: 30px 15px;
+      margin-bottom: 25px;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 30px;
+      background: var(--acento-claro);
+      color: #66543b;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(27px, 5vw, 42px);
+      line-height: 1.2;
+    }
+
+    header p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--secundario);
+      font-size: 16px;
+    }
+
+    /* =====================================
+       3. SECCIONES
+    ===================================== */
+
+    .seccion {
+      margin-bottom: 25px;
+      padding: 24px;
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+    }
+
+    h2 {
+      margin: 0 0 17px;
+      font-size: 21px;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .descripcion {
+      color: var(--secundario);
+      margin-top: -10px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    /* =====================================
+       4. LÍMITES DE LA TIENDA
+    ===================================== */
+
+    .columnas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .limite {
+      padding: 18px;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+    }
+
+    .limite.puede {
+      background: #f1f5ed;
+    }
+
+    .limite.no-puede {
+      background: #f8f0e9;
+    }
+
+    .limite ul {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .limite li {
+      margin-bottom: 7px;
+      font-size: 14px;
+    }
+
+    /* =====================================
+       5. FASES DEL PROYECTO
+    ===================================== */
+
+    .fases {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .fase {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      background: #faf8f3;
+      border: 1px solid var(--borde);
+      border-radius: 11px;
+    }
+
+    .numero-fase {
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      background: var(--acento-claro);
+      border-radius: 50%;
+      font-weight: bold;
+    }
+
+    .fase strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .fase p {
+      margin: 3px 0 0;
+      color: var(--secundario);
+      font-size: 12px;
+    }
+
+    /* =====================================
+       6. SELECTOR DE NICHO
+    ===================================== */
+
+    .nichos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tarjeta-nicho {
+      width: 100%;
+      min-height: 112px;
+      padding: 16px;
+      text-align: left;
+      color: var(--texto);
+      background: #faf8f3;
+      border: 2px solid var(--borde);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .tarjeta-nicho:hover {
+      border-color: var(--acento);
+    }
+
+    .tarjeta-nicho[aria-pressed="true"] {
+      background: var(--acento-claro);
+      border-color: var(--acento);
+    }
+
+    .emoji {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 25px;
+    }
+
+    .nombre-nicho {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    .texto-nicho {
+      display: block;
+      color: var(--secundario);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* =====================================
+       7. CAMPO DE OTRO NICHO
+    ===================================== */
+
+    .campo-otro {
+      margin-top: 22px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px;
+      color: var(--texto);
+      background: white;
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+    }
+
+    input::placeholder {
+      color: #898579;
+    }
+
+    /* =====================================
+       8. RESULTADO Y BOTÓN
+    ===================================== */
+
+    .resultado {
+      margin-top: 20px;
+      padding: 14px;
+      background: #f5f1e9;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .resultado strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .boton-copiar {
+      width: 100%;
+      min-height: 49px;
+      margin-top: 16px;
+      padding: 12px 20px;
+      color: white;
+      background: var(--acento);
+      border: 0;
+      border-radius: 9px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .boton-copiar:hover:not(:disabled) {
+      background: #896f4c;
+    }
+
+    .boton-copiar:disabled {
+      background: #c7c2b8;
+      color: #69665e;
+      cursor: not-allowed;
+    }
+
+    .estado {
+      min-height: 25px;
+      margin-top: 12px;
+      color: var(--exito);
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* =====================================
+       9. ALTERNATIVA DE COPIADO
+    ===================================== */
+
+    .alternativa {
+      display: none;
+      margin-top: 15px;
+    }
+
+    .alternativa.visible {
+      display: block;
+    }
+
+    .alternativa textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px;
+      color: var(--texto);
+      background: white;
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      resize: vertical;
+    }
+
+    .ayuda {
+      margin-top: 7px;
+      color: var(--secundario);
+      font-size: 12px;
+    }
+
+    footer {
+      padding: 15px;
+      text-align: center;
+      color: var(--secundario);
+      font-size: 12px;
+    }
+
+    /* =====================================
+       10. ADAPTACIÓN A MÓVILES
+    ===================================== */
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 10px 30px;
+      }
+
+      header {
+        padding: 25px 8px;
+      }
+
+      .seccion {
+        padding: 17px;
+      }
+
+      .columnas,
+      .fases,
+      .nichos {
+        grid-template-columns: 1fr;
+      }
+
+      .tarjeta-nicho {
+        min-height: 95px;
+      }
+    }
+
+    /* Respetar la preferencia de movimiento reducido */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="contenedor">
+
+    <!-- CABECERA DEL PROYECTO -->
+
+    <header>
+      <span class="etiqueta">Panel de aprendizaje</span>
+
+      <h1>Tienda Web Estática</h1>
+
+      <p>
+        Construiremos una tienda moderna desde cero utilizando HTML,
+        CSS y JavaScript. Aprenderás a organizar los archivos,
+        guardar el proyecto en GitHub y publicarlo con Cloudflare Pages.
+      </p>
+    </header>
+
+    <!-- LÍMITES DE LA TIENDA -->
+
+    <section class="seccion">
+
+      <h2>¿Qué puede y qué no puede una tienda estática?</h2>
+
+      <p class="descripcion">
+        Es importante conocer las posibilidades y limitaciones antes de comenzar.
+      </p>
+
+      <div class="columnas">
+
+        <div class="limite puede">
+          <h3>✓ Lo que sí puede hacer</h3>
+
+          <ul>
+            <li>Mostrar productos, fotografías y descripciones.</li>
+            <li>Buscar y filtrar productos.</li>
+            <li>Ordenar por precio o nombre.</li>
+            <li>Enviar visitantes a tiendas externas mediante afiliados.</li>
+            <li>Preparar pedidos para WhatsApp.</li>
+          </ul>
+        </div>
+
+        <div class="limite no-puede">
+          <h3>✕ Lo que no puede hacer por sí sola</h3>
+
+          <ul>
+            <li>Procesar pagos de forma segura.</li>
+            <li>Sincronizar inventarios automáticamente.</li>
+            <li>Gestionar cuentas de clientes.</li>
+            <li>Guardar pedidos en un servidor.</li>
+            <li>Administrar una base de datos propia.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <p class="descripcion" style="margin-top:16px; margin-bottom:0;">
+        Para incorporar esas funciones necesitaremos servicios externos.
+        Antes de implementarlas estudiaremos sus costos y limitaciones
+        y solicitaremos tu aprobación.
+      </p>
+
+    </section>
+
+    <!-- LAS OCHO FASES -->
+
+    <section class="seccion">
+
+      <h2>Las 8 fases del proyecto</h2>
+
+      <p class="descripcion">
+        Seguiremos este orden. No avanzaremos sin tu confirmación.
+      </p>
+
+      <div class="fases">
+
+        <div class="fase">
+          <span class="numero-fase">1</span>
+          <div>
+            <strong>🎯 Identidad</strong>
+            <p>Elegir nicho, nombre, público, idioma y estilo visual.</p>
+          </div>
+        </div>
+
+        <div class="fase">
+          <span class="numero-fase">2</span>
+          <div>
+            <strong>📦 Productos</strong>
+            <p>Definir afiliados, categorías, precios y catálogo.</p>
+          </div>
+        </div>
+
+        <div class="fase">
+          <span class="numero-fase">3</span>
+          <div>
+            <strong>🏗️ Arquitectura</strong>
+            <p>Organizar archivos, carpetas y funcionamiento.</p>
+          </div>
+        </div>
+
+        <div class="fase">
+          <span class="numero-fase">4</span>
+          <div>
+            <strong>🎨 Diseño</strong>
+            <p>Crear una apariencia moderna, accesible y adaptable.</p>
+          </div>
+        </div>
+
+        <div class="fase">
+          <span class="numero-fase">5</span>
+          <div>
+            <strong>💻 Programación</strong>
+            <p>Crear HTML, CSS y JavaScript completos.</p>
+          </div>
+        </div>
+
+        <div class="fase">
+          <span class="numero-fase">6</span>
+          <div>
+            <strong>🧪 Pruebas</strong>
+            <p>Comprobar que todo funciona en computadora y móvil.</p>
+          </div>
+        </div>
+
+        <div class="fase">
+          <span class="numero-fase">7</span>
+          <div>
+            <strong>🚀 Publicación</strong>
+            <p>Subir el proyecto y publicar la tienda en Internet.</p>
+          </div>
+        </div>
+
+        <div class="fase">
+          <span class="numero-fase">8</span>
+          <div>
+            <strong>🔧 Mantenimiento</strong>
+            <p>Actualizar productos y aprender a recuperar versiones.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SELECTOR DE NICHO -->
+
+    <section class="seccion">
+
+      <h2>Fase 1: ¿Qué tipo de tienda construiremos?</h2>
+
+      <p class="descripcion">
+        Selecciona una de las cinco ideas o escribe tu propia propuesta.
+        Puedes cambiar tu elección antes de copiar la respuesta.
+      </p>
+
+      <div class="nichos">
+
+        <button
+          type="button"
+          class="tarjeta-nicho"
+          data-nicho="Decoración del hogar"
+          aria-pressed="false"
+        >
+          <span class="emoji">🏠</span>
+          <span class="nombre-nicho">Decoración del hogar</span>
+          <span class="texto-nicho">
+            Para personas que quieren mejorar sus espacios con accesorios,
+            iluminación y artículos decorativos.
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="tarjeta-nicho"
+          data-nicho="Productos para mascotas"
+          aria-pressed="false"
+        >
+          <span class="emoji">🐶</span>
+          <span class="nombre-nicho">Mascotas</span>
+          <span class="texto-nicho">
+            Para dueños de perros y gatos interesados en comodidad,
+            entretenimiento, limpieza y cuidado.
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="tarjeta-nicho"
+          data-nicho="Cocina inteligente y práctica"
+          aria-pressed="false"
+        >
+          <span class="emoji">🍳</span>
+          <span class="nombre-nicho">Cocina</span>
+          <span class="texto-nicho">
+            Para personas que buscan utensilios, organizadores
+            y accesorios que faciliten cocinar.
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="tarjeta-nicho"
+          data-nicho="Oficina en casa"
+          aria-pressed="false"
+        >
+          <span class="emoji">💻</span>
+          <span class="nombre-nicho">Oficina en casa</span>
+          <span class="texto-nicho">
+            Para trabajadores remotos, estudiantes y emprendedores
+            que quieren mejorar su espacio de trabajo.
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="tarjeta-nicho"
+          data-nicho="Fitness en casa"
+          aria-pressed="false"
+        >
+          <span class="emoji">🏋️</span>
+          <span class="nombre-nicho">Fitness en casa</span>
+          <span class="texto-nicho">
+            Para personas que desean entrenar en casa con accesorios
+            y equipos de ejercicio.
+          </span>
+        </button>
+
+      </div>
+
+      <!-- OPCIÓN PERSONALIZADA -->
+
+      <div class="campo-otro">
+
+        <label for="otroNicho">
+          ¿Tienes otro tema en mente? (Opcional)
+        </label>
+
+        <input
+          type="text"
+          id="otroNicho"
+          placeholder="Escribe aquí tu propio nicho..."
+          autocomplete="off"
+        >
+
+      </div>
+
+      <!-- RESULTADO -->
+
+      <div class="resultado" aria-live="polite">
+        <strong id="tituloResultado">Ningún nicho seleccionado</strong>
+        <span id="textoResultado">
+          Selecciona una tarjeta o escribe tu propio tema para continuar.
+        </span>
+      </div>
+
+      <!-- BOTÓN DE COPIADO -->
+
+      <button
+        type="button"
+        id="copiarRespuesta"
+        class="boton-copiar"
+        disabled
+      >
+        📋 Copiar respuesta
+      </button>
+
+      <div
+        id="estadoCopia"
+        class="estado"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <!-- ALTERNATIVA SI FALLA EL PORTAPAPELES -->
+
+      <div id="alternativa" class="alternativa">
+
+        <label for="textoCopia">
+          Copia manualmente esta respuesta:
+        </label>
+
+        <textarea
+          id="textoCopia"
+          readonly
+          aria-label="Texto de respuesta para copiar manualmente"
+        ></textarea>
+
+        <p class="ayuda">
+          Haz clic dentro del campo, selecciona todo el texto y utiliza
+          Ctrl + C en Windows o Cmd + C en Mac.
+        </p>
+
+      </div>
+
+    </section>
+
+    <footer>
+      Panel Guía · Tienda Web Estática · HTML + CSS + JavaScript
+      <br>
+      Herramienta local: tus selecciones no se envían a ningún servidor.
+    </footer>
+
+  </main>
+
+  <!-- =====================================
+       JAVASCRIPT DEL PANEL
+  ====================================== -->
+
+  <script>
+
+    // Elementos principales del panel.
+
+    const tarjetas = document.querySelectorAll(".tarjeta-nicho");
+
+    const campoOtro = document.getElementById("otroNicho");
+
+    const tituloResultado = document.getElementById("tituloResultado");
+
+    const textoResultado = document.getElementById("textoResultado");
+
+    const botonCopiar = document.getElementById("copiarRespuesta");
+
+    const estadoCopia = document.getElementById("estadoCopia");
+
+    const alternativa = document.getElementById("alternativa");
+
+    const textoCopia = document.getElementById("textoCopia");
+
+
+    // Aquí guardamos la selección actual.
+
+    let nichoSeleccionado = "";
+
+
+    // Actualiza el resultado visual y el estado del botón.
+
+    function actualizarPanel() {
+
+      tituloResultado.textContent = nichoSeleccionado
+        ? "Nicho seleccionado: " + nichoSeleccionado
+        : "Ningún nicho seleccionado";
+
+      textoResultado.textContent = nichoSeleccionado
+        ? "Ya puedes copiar tu respuesta y continuar en el chat."
+        : "Selecciona una tarjeta o escribe tu propio tema para continuar.";
+
+      botonCopiar.disabled = nichoSeleccionado.length === 0;
+
+      // Si cambia la selección, limpiamos mensajes anteriores.
+
+      estadoCopia.textContent = "";
+
+      alternativa.classList.remove("visible");
+
+      textoCopia.value = "";
+
+    }
+
+
+    // Seleccionar una tarjeta.
+
+    tarjetas.forEach(function(tarjeta) {
+
+      tarjeta.addEventListener("click", function() {
+
+        // Desmarcar todas las tarjetas.
+
+        tarjetas.forEach(function(otraTarjeta) {
+
+          otraTarjeta.setAttribute("aria-pressed", "false");
+
+        });
+
+        // Marcar únicamente la tarjeta seleccionada.
+
+        tarjeta.setAttribute("aria-pressed", "true");
+
+        // Guardar el nombre del nicho.
+
+        nichoSeleccionado = tarjeta.dataset.nicho;
+
+        // Limpiar el campo personalizado.
+
+        campoOtro.value = "";
+
+        actualizarPanel();
+
+      });
+
+    });
+
+
+    // Si el usuario escribe otro nicho, se desmarcan las tarjetas.
+
+    campoOtro.addEventListener("input", function() {
+
+      const valor = campoOtro.value.trim();
+
+      if (valor.length > 0) {
+
+        nichoSeleccionado = valor;
+
+        tarjetas.forEach(function(tarjeta) {
+
+          tarjeta.setAttribute("aria-pressed", "false");
+
+        });
+
+      } else {
+
+        nichoSeleccionado = "";
+
+      }
+
+      actualizarPanel();
+
+    });
+
+
+    // Construir exactamente el mensaje solicitado.
+
+    function generarRespuesta() {
+
+      return "FASE 1 - Tema elegido: " +
+        nichoSeleccionado +
+        ". Listo para continuar con nombre, público, idioma y estilo.";
+
+    }
+
+
+    // Copiar la respuesta al portapapeles.
+
+    botonCopiar.addEventListener("click", async function() {
+
+      if (!nichoSeleccionado) {
+        return;
+      }
+
+      const respuesta = generarRespuesta();
+
+      textoCopia.value = respuesta;
+
+      estadoCopia.textContent = "";
+
+      alternativa.classList.remove("visible");
+
+      try {
+
+        // Intento principal: API del portapapeles.
+
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+
+          throw new Error("Portapapeles no disponible");
+
+        }
+
+        await navigator.clipboard.writeText(respuesta);
+
+        estadoCopia.textContent =
+          "✓ ¡Respuesta copiada! Ahora pégala en el chat.";
+
+      } catch (error) {
+
+        // Alternativa si el navegador no permite copiar.
+
+        alternativa.classList.add("visible");
+
+        textoCopia.focus();
+
+        textoCopia.select();
+
+        estadoCopia.textContent =
+          "No se pudo copiar automáticamente. " +
+          "Selecciona el texto del campo y cópialo manualmente.";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
